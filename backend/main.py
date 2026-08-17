@@ -1,12 +1,15 @@
 import os
 import json
 import httpx
+from pathlib import Path
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
 from dotenv import load_dotenv
 from openai import OpenAI
+
+from protocol_parser import get_ontology, generate_prompt_context, clear_cache
 
 load_dotenv()
 
@@ -28,8 +31,23 @@ llm_client = OpenAI(
 DEEPGRAM_API_KEY = os.getenv("DEEPGRAM_API_KEY")
 LITELLM_MODEL = os.getenv("LITELLM_MODEL")
 
-# ---------- SNOMED CT pediatric subset ----------
-SNOMED_LOOKUP = {
+# Protocol path
+PROTOCOL_PATH = Path(__file__).parent.parent / "protocols" / "pediatrics.md"
+
+
+def get_protocol_ontology():
+    """Get the current protocol ontology."""
+    return get_ontology(str(PROTOCOL_PATH))
+
+
+def get_snomed_lookup():
+    """Get SNOMED lookup from protocol."""
+    ontology = get_protocol_ontology()
+    return ontology.get_snomed_lookup()
+
+
+# ---------- Fallback SNOMED CT lookup (for terms not in protocol) ----------
+SNOMED_FALLBACK = {
     "fever": {"code": "386661006", "display": "Fever"},
     "cough": {"code": "49727002", "display": "Cough"},
     "sore throat": {"code": "162397003", "display": "Sore throat"},
@@ -126,15 +144,28 @@ SNOMED_LOOKUP = {
 
 
 async def lookup_snomed(term: str) -> Optional[dict]:
-    """Look up a SNOMED CT code — local dict first, then SNOMED browser API."""
+    """Look up a SNOMED CT code — protocol first, then fallback dict, then SNOMED browser API."""
     normalized = term.lower().strip()
-    if normalized in SNOMED_LOOKUP:
-        return SNOMED_LOOKUP[normalized]
 
-    for key, value in SNOMED_LOOKUP.items():
+    # 1. Check protocol-derived lookup first
+    protocol_lookup = get_snomed_lookup()
+    if normalized in protocol_lookup:
+        return protocol_lookup[normalized]
+
+    # Fuzzy match in protocol
+    for key, value in protocol_lookup.items():
         if key in normalized or normalized in key:
             return value
 
+    # 2. Check fallback dictionary
+    if normalized in SNOMED_FALLBACK:
+        return SNOMED_FALLBACK[normalized]
+
+    for key, value in SNOMED_FALLBACK.items():
+        if key in normalized or normalized in key:
+            return value
+
+    # 3. Query SNOMED browser API for unknown terms
     try:
         async with httpx.AsyncClient() as client:
             resp = await client.get(
@@ -156,18 +187,20 @@ async def lookup_snomed(term: str) -> Optional[dict]:
     return None
 
 
-STRUCTURING_PROMPT = """You are a pediatric clinical documentation assistant. Given a raw transcription of a doctor's dictation, extract and structure it into a standard SOAP note format.
+STRUCTURING_PROMPT_TEMPLATE = """You are a pediatric clinical documentation assistant. Given a raw transcription of a doctor's dictation, extract and structure it into a standard SOAP note format.
+
+{protocol_context}
 
 Return a valid JSON object with this exact structure:
-{
-  "patient_info": {
+{{
+  "patient_info": {{
     "age": "string or null",
     "gender": "string or null",
     "weight": "string or null",
     "name": "string or null"
-  },
-  "soap_note": {
-    "subjective": {
+  }},
+  "soap_note": {{
+    "subjective": {{
       "chief_complaint": "string",
       "history_of_present_illness": "string",
       "review_of_systems": "string or null",
@@ -175,45 +208,56 @@ Return a valid JSON object with this exact structure:
       "allergies": "string or null",
       "medications": "string or null",
       "immunization_status": "string or null"
-    },
-    "objective": {
+    }},
+    "objective": {{
       "vital_signs": "string or null",
       "physical_examination": "string",
       "growth_parameters": "string or null"
-    },
-    "assessment": {
+    }},
+    "assessment": {{
       "diagnoses": [
-        {
+        {{
           "condition": "string",
           "clinical_term": "the standard medical terminology for this condition"
-        }
+        }}
       ],
       "differential_diagnoses": ["string"]
-    },
-    "plan": {
+    }},
+    "plan": {{
       "medications": [
-        {
+        {{
           "name": "string",
           "dosage": "string or null",
           "frequency": "string or null",
           "duration": "string or null"
-        }
+        }}
       ],
       "procedures": ["string"],
       "follow_up": "string or null",
       "patient_education": "string or null",
       "referrals": "string or null"
-    }
-  },
+    }}
+  }},
   "clinical_terms": ["list of all medical/clinical terms mentioned - diagnoses, symptoms, medications, procedures"]
-}
+}}
 
 Rules:
-- Extract ALL clinical terms you can identify
+- Extract ALL clinical terms you can identify, prioritizing terms from the protocol context above
 - Use standard medical terminology for clinical_term fields
 - If information is not mentioned, use null
 - Pay special attention to: age-appropriate dosing, growth parameters, developmental milestones, immunization status
+- Note any red flags mentioned in the dictation
 - Return ONLY the JSON object, no markdown, no code blocks"""
+
+
+def get_structuring_prompt() -> str:
+    """Generate the structuring prompt with current protocol context."""
+    try:
+        ontology = get_protocol_ontology()
+        protocol_context = generate_prompt_context(ontology)
+    except Exception:
+        protocol_context = "# No protocol loaded - extract all clinical terms found."
+    return STRUCTURING_PROMPT_TEMPLATE.format(protocol_context=protocol_context)
 
 
 class StructureRequest(BaseModel):
@@ -266,10 +310,11 @@ async def structure_notes(request: StructureRequest):
         raise HTTPException(status_code=400, detail="Empty transcript")
 
     try:
+        structuring_prompt = get_structuring_prompt()
         response = llm_client.chat.completions.create(
             model=LITELLM_MODEL,
             messages=[
-                {"role": "system", "content": STRUCTURING_PROMPT},
+                {"role": "system", "content": structuring_prompt},
                 {"role": "user", "content": f"Transcription:\n{request.transcript}"},
             ],
             temperature=0.1,
@@ -329,3 +374,34 @@ async def structure_notes(request: StructureRequest):
 @app.get("/api/health")
 async def health():
     return {"status": "ok", "specialization": "Pediatrics"}
+
+
+@app.get("/api/protocol")
+async def get_protocol():
+    """Return the current protocol as JSON ontology for graph visualization."""
+    try:
+        ontology = get_protocol_ontology()
+        return ontology.to_dict()
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Protocol file not found")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to parse protocol: {str(e)}")
+
+
+@app.post("/api/protocol/reload")
+async def reload_protocol():
+    """Reload the protocol from disk (call after editing the markdown)."""
+    try:
+        clear_cache()
+        ontology = get_protocol_ontology()
+        return {
+            "status": "reloaded",
+            "version": ontology.version,
+            "domain": ontology.domain,
+            "node_count": len(ontology.nodes),
+            "edge_count": len(ontology.edges),
+        }
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Protocol file not found")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to reload protocol: {str(e)}")

@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useMemo, useEffect } from 'react'
 import './App.css'
+import ProtocolGraph from './ProtocolGraph'
 
 const API_BASE = 'http://localhost:8000'
 
@@ -67,12 +68,13 @@ export default function App() {
   const [drawerId, setDrawerId] = useState(null)
   const [pick, setPick] = useState(null)
   const [signed, setSigned] = useState(false)
+  const [showGraph, setShowGraph] = useState(false)
   const [patient, setPatient] = useState({
     name: 'Maya Ortiz',
-    age: '4 y 2 m',
+    age: '6 y',
     gender: 'Male',
     mrn: '40-8812',
-    dob: '12 Jun 2022',
+    dob: '12 Jun 2020',
     weight: '16.2',
     percentile: '55th %ile',
     allergies: 'NKDA',
@@ -265,8 +267,20 @@ export default function App() {
   const accept = () => {
     const cand = openItem?.candidates.find((c) => c.key === pick)
     if (!cand) return
+
+    const currentIndex = reviewItems.findIndex((i) => i.id === openItem.id)
+    const remaining = reviewItems.filter((_, idx) => idx !== currentIndex)
+
     setResolutions((r) => ({ ...r, [openItem.id]: cand.value }))
-    setDrawerId(null); setPick(null)
+
+    if (remaining.length > 0) {
+      const nextItem = remaining[Math.min(currentIndex, remaining.length - 1)]
+      setDrawerId(nextItem.id)
+      setPick(null)
+    } else {
+      setDrawerId(null)
+      setPick(null)
+    }
   }
 
   /* Chips for a block: any mapping whose term appears in the text. */
@@ -335,6 +349,15 @@ export default function App() {
           </div>
         </div>
         <div className="header-meta">
+          <button className="header-protocol-btn" onClick={() => setShowGraph(true)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="6" cy="6" r="3" />
+              <circle cx="18" cy="6" r="3" />
+              <circle cx="12" cy="18" r="3" />
+              <path d="M8.5 7.5L10.5 15.5M15.5 7.5L13.5 15.5" />
+            </svg>
+            Protocol
+          </button>
           <div className="pill pill-live"><span className="dot" />Nova-2 Medical · on-prem</div>
           <div className="pill">Dr. R. Okafor</div>
         </div>
@@ -590,7 +613,7 @@ export default function App() {
           <div className="drawer">
             <div className="drawer-head">
               <div>
-                <div className="kicker">{openItem.kicker}</div>
+                <div className="kicker">{openItem.kicker} · {reviewItems.findIndex((i) => i.id === openItem.id) + 1} of {reviewItems.length}</div>
                 <h2>{openItem.title}</h2>
               </div>
               <button className="btn-close" onClick={() => { setDrawerId(null); setPick(null) }}>✕</button>
@@ -641,6 +664,8 @@ export default function App() {
           <button className="btn-close" onClick={() => setSigned(false)}>✕</button>
         </div>
       )}
+
+      <ProtocolGraph isOpen={showGraph} onClose={() => setShowGraph(false)} />
     </div>
   )
 }

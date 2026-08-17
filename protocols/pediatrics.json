@@ -1,0 +1,1792 @@
+{
+  "version": "1.0",
+  "domain": "pediatrics",
+  "nodes": [
+    {
+      "id": "fever",
+      "type": "symptom",
+      "name": "Fever",
+      "display": "Fever",
+      "snomed": "386661006",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {
+        "red_flags": [
+          "age < 3 months",
+          "temp > 104F",
+          "lethargy",
+          "rash"
+        ]
+      }
+    },
+    {
+      "id": "cough",
+      "type": "symptom",
+      "name": "Cough",
+      "display": "Cough",
+      "snomed": "49727002",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {
+        "qualifiers": [
+          "productive",
+          "dry",
+          "barking",
+          "nocturnal"
+        ]
+      }
+    },
+    {
+      "id": "runny_nose",
+      "type": "symptom",
+      "name": "Runny Nose",
+      "display": "Rhinorrhea",
+      "snomed": "64531003",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {}
+    },
+    {
+      "id": "ear_pain",
+      "type": "symptom",
+      "name": "Ear Pain",
+      "display": "Otalgia",
+      "snomed": "16001004",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {}
+    },
+    {
+      "id": "sore_throat",
+      "type": "symptom",
+      "name": "Sore Throat",
+      "display": "Sore throat",
+      "snomed": "162397003",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {}
+    },
+    {
+      "id": "vomiting",
+      "type": "symptom",
+      "name": "Vomiting",
+      "display": "Vomiting",
+      "snomed": "422400008",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {
+        "red_flags": [
+          "bilious",
+          "projectile in infant",
+          "with headache"
+        ]
+      }
+    },
+    {
+      "id": "diarrhea",
+      "type": "symptom",
+      "name": "Diarrhea",
+      "display": "Diarrhea",
+      "snomed": "62315008",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {
+        "red_flags": [
+          "bloody",
+          "severe dehydration"
+        ]
+      }
+    },
+    {
+      "id": "abdominal_pain",
+      "type": "symptom",
+      "name": "Abdominal Pain",
+      "display": "Abdominal pain",
+      "snomed": "21522001",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {
+        "red_flags": [
+          "RLQ tenderness",
+          "rebound",
+          "guarding"
+        ]
+      }
+    },
+    {
+      "id": "wheezing",
+      "type": "symptom",
+      "name": "Wheezing",
+      "display": "Wheezing",
+      "snomed": "56018004",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {}
+    },
+    {
+      "id": "rash",
+      "type": "symptom",
+      "name": "Rash",
+      "display": "Rash",
+      "snomed": "271807003",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {
+        "red_flags": [
+          "petechial",
+          "purpuric",
+          "with fever"
+        ]
+      }
+    },
+    {
+      "id": "irritability",
+      "type": "symptom",
+      "name": "Irritability",
+      "display": "Irritability",
+      "snomed": "55929007",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {
+        "context": "especially in preverbal children"
+      }
+    },
+    {
+      "id": "decreased_appetite",
+      "type": "symptom",
+      "name": "Decreased Appetite",
+      "display": "Decreased appetite",
+      "snomed": "64379006",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {}
+    },
+    {
+      "id": "nasal_congestion",
+      "type": "symptom",
+      "name": "Nasal Congestion",
+      "display": "Nasal congestion",
+      "snomed": "68235000",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {}
+    },
+    {
+      "id": "lethargy",
+      "type": "symptom",
+      "name": "Lethargy",
+      "display": "Lethargy",
+      "snomed": "214264003",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {
+        "red_flags": [
+          "always concerning",
+          "evaluate urgently"
+        ]
+      }
+    },
+    {
+      "id": "acute_otitis_media",
+      "type": "diagnosis",
+      "name": "Acute Otitis Media",
+      "display": "Acute otitis media",
+      "snomed": "3110003",
+      "icd10": "H66.90",
+      "rxnorm": null,
+      "properties": {
+        "criteria": "",
+        "exam_findings": [
+          "Bulging tympanic membrane",
+          "Erythematous TM",
+          "Decreased TM mobility"
+        ],
+        "follow_up": "2-3 weeks or sooner if worsening"
+      }
+    },
+    {
+      "id": "bilateral_otitis_media",
+      "type": "diagnosis",
+      "name": "Bilateral Otitis Media",
+      "display": "Bilateral otitis media",
+      "snomed": "194281003",
+      "icd10": "H66.93",
+      "rxnorm": null,
+      "properties": {
+        "parent": "Acute Otitis Media",
+        "severity": "moderate-severe"
+      }
+    },
+    {
+      "id": "upper_respiratory_infection",
+      "type": "diagnosis",
+      "name": "Upper Respiratory Infection",
+      "display": "Upper respiratory infection",
+      "snomed": "54150009",
+      "icd10": "J06.9",
+      "rxnorm": null,
+      "properties": {
+        "alias": [
+          "URI",
+          "Common Cold"
+        ],
+        "exam_findings": [
+          "Nasal congestion",
+          "Clear rhinorrhea",
+          "Mild pharyngeal erythema"
+        ],
+        "follow_up": "As needed"
+      }
+    },
+    {
+      "id": "streptococcal_pharyngitis",
+      "type": "diagnosis",
+      "name": "Streptococcal Pharyngitis",
+      "display": "Streptococcal pharyngitis",
+      "snomed": "43878008",
+      "icd10": "J02.0",
+      "rxnorm": null,
+      "properties": {
+        "alias": [
+          "Strep Throat"
+        ],
+        "exam_findings": [
+          "Tonsillar exudate",
+          "Anterior cervical lymphadenopathy",
+          "Palatal petechiae"
+        ],
+        "absence_of": [
+          "Cough",
+          "Runny Nose"
+        ],
+        "follow_up": "48-72 hours if not improving"
+      }
+    },
+    {
+      "id": "asthma",
+      "type": "diagnosis",
+      "name": "Asthma",
+      "display": "Asthma",
+      "snomed": "195967001",
+      "icd10": "J45.909",
+      "rxnorm": null,
+      "properties": {
+        "triggers": [
+          "URI",
+          "Exercise",
+          "Allergens",
+          "Cold air"
+        ],
+        "exam_findings": [
+          "Wheezing",
+          "Prolonged expiratory phase",
+          "Retractions"
+        ]
+      }
+    },
+    {
+      "id": "bronchiolitis",
+      "type": "diagnosis",
+      "name": "Bronchiolitis",
+      "display": "Bronchiolitis",
+      "snomed": "4120002",
+      "icd10": "J21.9",
+      "rxnorm": null,
+      "properties": {
+        "age_range": "< 2 years",
+        "exam_findings": [
+          "Wheezing",
+          "Crackles",
+          "Tachypnea",
+          "Retractions"
+        ],
+        "red_flags": [
+          "Apnea",
+          "Severe respiratory distress",
+          "Poor feeding",
+          "Oxygen requirement"
+        ]
+      }
+    },
+    {
+      "id": "gastroenteritis",
+      "type": "diagnosis",
+      "name": "Gastroenteritis",
+      "display": "Gastroenteritis",
+      "snomed": "25374005",
+      "icd10": "K52.9",
+      "rxnorm": null,
+      "properties": {
+        "exam_findings": [
+          "Mild abdominal tenderness",
+          "Signs of dehydration"
+        ],
+        "red_flags": [
+          "Severe dehydration",
+          "Bloody stool",
+          "Bilious vomiting"
+        ]
+      }
+    },
+    {
+      "id": "pneumonia",
+      "type": "diagnosis",
+      "name": "Pneumonia",
+      "display": "Pneumonia",
+      "snomed": "233604007",
+      "icd10": "J18.9",
+      "rxnorm": null,
+      "properties": {
+        "exam_findings": [
+          "Crackles",
+          "Decreased breath sounds",
+          "Tachypnea",
+          "Retractions"
+        ],
+        "follow_up": "48-72 hours, repeat CXR in 4-6 weeks if indicated"
+      }
+    },
+    {
+      "id": "croup",
+      "type": "diagnosis",
+      "name": "Croup",
+      "display": "Croup",
+      "snomed": "71186008",
+      "icd10": "J05.0",
+      "rxnorm": null,
+      "properties": {
+        "alias": [
+          "Laryngotracheobronchitis"
+        ],
+        "exam_findings": [
+          "Inspiratory stridor",
+          "Barking cough",
+          "Hoarse voice"
+        ]
+      }
+    },
+    {
+      "id": "allergic_rhinitis",
+      "type": "diagnosis",
+      "name": "Allergic Rhinitis",
+      "display": "Allergic rhinitis",
+      "snomed": "61582004",
+      "icd10": "J30.9",
+      "rxnorm": null,
+      "properties": {
+        "exam_findings": [
+          "Pale boggy turbinates",
+          "Clear rhinorrhea",
+          "Allergic shiners"
+        ]
+      }
+    },
+    {
+      "id": "eczema",
+      "type": "diagnosis",
+      "name": "Eczema",
+      "display": "Eczema",
+      "snomed": "43116000",
+      "icd10": "L30.9",
+      "rxnorm": null,
+      "properties": {
+        "alias": [
+          "Atopic Dermatitis"
+        ],
+        "exam_findings": [
+          "Erythematous patches",
+          "Lichenification",
+          "Excoriations"
+        ],
+        "distribution": [
+          "Flexural surfaces",
+          "Face in infants"
+        ]
+      }
+    },
+    {
+      "id": "urinary_tract_infection",
+      "type": "diagnosis",
+      "name": "Urinary Tract Infection",
+      "display": "Urinary tract infection",
+      "snomed": "68566005",
+      "icd10": "N39.0",
+      "rxnorm": null,
+      "properties": {
+        "alias": [
+          "UTI"
+        ],
+        "exam_findings": [
+          "Suprapubic tenderness",
+          "CVA tenderness if pyelo"
+        ],
+        "follow_up": "Renal ultrasound for first febrile UTI"
+      }
+    },
+    {
+      "id": "conjunctivitis",
+      "type": "diagnosis",
+      "name": "Conjunctivitis",
+      "display": "Conjunctivitis",
+      "snomed": "9826008",
+      "icd10": "H10.9",
+      "rxnorm": null,
+      "properties": {
+        "alias": [
+          "Pink Eye"
+        ],
+        "exam_findings": [
+          "Conjunctival injection",
+          "Discharge",
+          "Normal pupil/vision"
+        ]
+      }
+    },
+    {
+      "id": "amoxicillin",
+      "type": "medication",
+      "name": "Amoxicillin",
+      "display": "Amoxicillin",
+      "snomed": "372687004",
+      "icd10": null,
+      "rxnorm": "723",
+      "properties": {
+        "class": "Antibiotic",
+        "dosing": "",
+        "duration": "10 days (AOM), 5-7 days (other)",
+        "formulations": [
+          "125mg/5mL",
+          "250mg/5mL",
+          "400mg/5mL"
+        ]
+      }
+    },
+    {
+      "id": "amoxicillin_clavulanate",
+      "type": "medication",
+      "name": "Amoxicillin-Clavulanate",
+      "display": "Amoxicillin-Clavulanate",
+      "snomed": "89519006",
+      "icd10": null,
+      "rxnorm": "7984",
+      "properties": {
+        "alias": [
+          "Augmentin"
+        ],
+        "class": "Antibiotic",
+        "dosing": "",
+        "use_when": "Treatment failure with amoxicillin, recent antibiotic use"
+      }
+    },
+    {
+      "id": "azithromycin",
+      "type": "medication",
+      "name": "Azithromycin",
+      "display": "Azithromycin",
+      "snomed": "372832002",
+      "icd10": null,
+      "rxnorm": "18631",
+      "properties": {
+        "alias": [
+          "Zithromax",
+          "Z-pack"
+        ],
+        "class": "Antibiotic",
+        "dosing": "",
+        "use_when": "Penicillin allergy"
+      }
+    },
+    {
+      "id": "acetaminophen",
+      "type": "medication",
+      "name": "Acetaminophen",
+      "display": "Acetaminophen",
+      "snomed": "387517004",
+      "icd10": null,
+      "rxnorm": "161",
+      "properties": {
+        "alias": [
+          "Tylenol",
+          "Paracetamol"
+        ],
+        "class": "Analgesic/Antipyretic",
+        "dosing": "",
+        "formulations": [
+          "160mg/5mL"
+        ]
+      }
+    },
+    {
+      "id": "ibuprofen",
+      "type": "medication",
+      "name": "Ibuprofen",
+      "display": "Ibuprofen",
+      "snomed": "387207008",
+      "icd10": null,
+      "rxnorm": "5640",
+      "properties": {
+        "alias": [
+          "Advil",
+          "Motrin"
+        ],
+        "class": "NSAID",
+        "dosing": "",
+        "age_restriction": "> 6 months",
+        "formulations": [
+          "100mg/5mL"
+        ]
+      }
+    },
+    {
+      "id": "albuterol",
+      "type": "medication",
+      "name": "Albuterol",
+      "display": "Albuterol",
+      "snomed": "372897005",
+      "icd10": null,
+      "rxnorm": "435",
+      "properties": {
+        "class": "Bronchodilator",
+        "dosing": ""
+      }
+    },
+    {
+      "id": "prednisolone",
+      "type": "medication",
+      "name": "Prednisolone",
+      "display": "Prednisolone",
+      "snomed": "116601002",
+      "icd10": null,
+      "rxnorm": "8638",
+      "properties": {
+        "alias": [
+          "Orapred",
+          "Prelone"
+        ],
+        "class": "Corticosteroid",
+        "dosing": "",
+        "formulations": [
+          "15mg/5mL"
+        ]
+      }
+    },
+    {
+      "id": "dexamethasone",
+      "type": "medication",
+      "name": "Dexamethasone",
+      "display": "Dexamethasone",
+      "snomed": "372584003",
+      "icd10": null,
+      "rxnorm": "3264",
+      "properties": {
+        "class": "Corticosteroid",
+        "dosing": "",
+        "formulations": [
+          "0.5mg/5mL",
+          "1mg/mL"
+        ]
+      }
+    },
+    {
+      "id": "cetirizine",
+      "type": "medication",
+      "name": "Cetirizine",
+      "display": "Cetirizine",
+      "snomed": "372523007",
+      "icd10": null,
+      "rxnorm": "20610",
+      "properties": {
+        "alias": [
+          "Zyrtec"
+        ],
+        "class": "Antihistamine",
+        "dosing": "",
+        "formulations": [
+          "1mg/mL",
+          "5mg/5mL"
+        ]
+      }
+    },
+    {
+      "id": "ondansetron",
+      "type": "medication",
+      "name": "Ondansetron",
+      "display": "Ondansetron",
+      "snomed": "372487007",
+      "icd10": null,
+      "rxnorm": "26225",
+      "properties": {
+        "alias": [
+          "Zofran"
+        ],
+        "class": "Antiemetic",
+        "dosing": ""
+      }
+    },
+    {
+      "id": "cephalexin",
+      "type": "medication",
+      "name": "Cephalexin",
+      "display": "Cephalexin",
+      "snomed": "372685002",
+      "icd10": null,
+      "rxnorm": "2231",
+      "properties": {
+        "alias": [
+          "Keflex"
+        ],
+        "class": "Antibiotic",
+        "dosing": ""
+      }
+    },
+    {
+      "id": "oral_rehydration",
+      "type": "medication",
+      "name": "Oral Rehydration",
+      "display": "Oral rehydration therapy",
+      "snomed": "243222006",
+      "icd10": null,
+      "rxnorm": null,
+      "properties": {
+        "class": "Supportive",
+        "notes": "Pedialyte, small frequent sips"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "fever",
+      "target": "acute_otitis_media",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "upper_respiratory_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "streptococcal_pharyngitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "pneumonia",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "urinary_tract_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "gastroenteritis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "upper_respiratory_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "bronchitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "pneumonia",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "asthma",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "croup",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "bronchiolitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "runny_nose",
+      "target": "upper_respiratory_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "runny_nose",
+      "target": "allergic_rhinitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "runny_nose",
+      "target": "common_cold",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "ear_pain",
+      "target": "acute_otitis_media",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "ear_pain",
+      "target": "otitis_externa",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "sore_throat",
+      "target": "streptococcal_pharyngitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "sore_throat",
+      "target": "viral_pharyngitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "sore_throat",
+      "target": "tonsillitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "vomiting",
+      "target": "gastroenteritis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "vomiting",
+      "target": "appendicitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "vomiting",
+      "target": "meningitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "diarrhea",
+      "target": "gastroenteritis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "diarrhea",
+      "target": "food_poisoning",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "abdominal_pain",
+      "target": "gastroenteritis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "abdominal_pain",
+      "target": "appendicitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "abdominal_pain",
+      "target": "constipation",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "abdominal_pain",
+      "target": "uti",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "wheezing",
+      "target": "asthma",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "wheezing",
+      "target": "bronchiolitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "wheezing",
+      "target": "reactive_airway_disease",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "rash",
+      "target": "viral_exanthem",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "rash",
+      "target": "eczema",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "rash",
+      "target": "allergic_reaction",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "rash",
+      "target": "hand_foot_mouth_disease",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "irritability",
+      "target": "otitis_media",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "irritability",
+      "target": "teething",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "irritability",
+      "target": "occult_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "decreased_appetite",
+      "target": "viral_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "decreased_appetite",
+      "target": "streptococcal_pharyngitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "decreased_appetite",
+      "target": "otitis_media",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "nasal_congestion",
+      "target": "upper_respiratory_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "nasal_congestion",
+      "target": "allergic_rhinitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "nasal_congestion",
+      "target": "sinusitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "lethargy",
+      "target": "sepsis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "lethargy",
+      "target": "meningitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "lethargy",
+      "target": "severe_dehydration",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "acute_otitis_media",
+      "target": "amoxicillin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "acute_otitis_media",
+      "target": "amoxicillin_clavulanate",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "acute_otitis_media",
+      "target": "otoscopic_examination",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "acute_otitis_media",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "ear_pain",
+      "target": "acute_otitis_media",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "irritability",
+      "target": "acute_otitis_media",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "decreased_appetite",
+      "target": "acute_otitis_media",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "bilateral_otitis_media",
+      "target": "amoxicillin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "bilateral_otitis_media",
+      "target": "amoxicillin_clavulanate",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "upper_respiratory_infection",
+      "target": "supportive_care",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "upper_respiratory_infection",
+      "target": "none_typically_required",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "upper_respiratory_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "runny_nose",
+      "target": "upper_respiratory_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "nasal_congestion",
+      "target": "upper_respiratory_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "upper_respiratory_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "sore_throat",
+      "target": "upper_respiratory_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "streptococcal_pharyngitis",
+      "target": "amoxicillin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "streptococcal_pharyngitis",
+      "target": "penicillin_vk",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "streptococcal_pharyngitis",
+      "target": "azithromycin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "streptococcal_pharyngitis",
+      "target": "rapid_strep_test",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "streptococcal_pharyngitis",
+      "target": "throat_culture",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "sore_throat",
+      "target": "streptococcal_pharyngitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "streptococcal_pharyngitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "decreased_appetite",
+      "target": "streptococcal_pharyngitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "asthma",
+      "target": "albuterol",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "asthma",
+      "target": "inhaled_corticosteroids",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "asthma",
+      "target": "prednisolone",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "asthma",
+      "target": "peak_flow",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "asthma",
+      "target": "spirometry_if_5_years",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "asthma",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "wheezing",
+      "target": "asthma",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "shortness_of_breath",
+      "target": "asthma",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "bronchiolitis",
+      "target": "supportive_care",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "bronchiolitis",
+      "target": "nasal_suctioning",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "bronchiolitis",
+      "target": "rsv_testing_if_indicated",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "bronchiolitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "wheezing",
+      "target": "bronchiolitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "runny_nose",
+      "target": "bronchiolitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "bronchiolitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "gastroenteritis",
+      "target": "oral_rehydration",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "gastroenteritis",
+      "target": "ondansetron",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "gastroenteritis",
+      "target": "stool_studies_if_bloody_prolonged",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "vomiting",
+      "target": "gastroenteritis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "diarrhea",
+      "target": "gastroenteritis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "abdominal_pain",
+      "target": "gastroenteritis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "gastroenteritis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "pneumonia",
+      "target": "amoxicillin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "pneumonia",
+      "target": "azithromycin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "pneumonia",
+      "target": "amoxicillin_clavulanate",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "pneumonia",
+      "target": "chest_x_ray",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "cough",
+      "target": "pneumonia",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "pneumonia",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "shortness_of_breath",
+      "target": "pneumonia",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "croup",
+      "target": "dexamethasone",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "croup",
+      "target": "nebulized_epinephrine",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "croup",
+      "target": "clinical_diagnosis",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "croup",
+      "target": "neck_x_ray_if_atypical",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "barking_cough",
+      "target": "croup",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "stridor",
+      "target": "croup",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "hoarseness",
+      "target": "croup",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "allergic_rhinitis",
+      "target": "cetirizine",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "allergic_rhinitis",
+      "target": "loratadine",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "allergic_rhinitis",
+      "target": "intranasal_corticosteroids",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "allergic_rhinitis",
+      "target": "allergy_testing_if_indicated",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "runny_nose",
+      "target": "allergic_rhinitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "nasal_congestion",
+      "target": "allergic_rhinitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "sneezing",
+      "target": "allergic_rhinitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "itchy_eyes",
+      "target": "allergic_rhinitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "eczema",
+      "target": "emollients",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "eczema",
+      "target": "topical_corticosteroids",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "eczema",
+      "target": "antihistamines",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "rash",
+      "target": "eczema",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "itching",
+      "target": "eczema",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "dry_skin",
+      "target": "eczema",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "urinary_tract_infection",
+      "target": "cephalexin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "urinary_tract_infection",
+      "target": "trimethoprim_sulfamethoxazole",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "urinary_tract_infection",
+      "target": "cefixime",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "urinary_tract_infection",
+      "target": "urinalysis",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "urinary_tract_infection",
+      "target": "urine_culture",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "urinary_tract_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "abdominal_pain",
+      "target": "urinary_tract_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "dysuria",
+      "target": "urinary_tract_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "frequency",
+      "target": "urinary_tract_infection",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "conjunctivitis",
+      "target": "erythromycin_ophthalmic",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "conjunctivitis",
+      "target": "polymyxin_trimethoprim",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "conjunctivitis",
+      "target": "clinical_diagnosis",
+      "relation": "requires_workup",
+      "properties": {}
+    },
+    {
+      "source": "red_eye",
+      "target": "conjunctivitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "eye_discharge",
+      "target": "conjunctivitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "eye_itching",
+      "target": "conjunctivitis",
+      "relation": "suggests",
+      "properties": {}
+    },
+    {
+      "source": "acute_otitis_media",
+      "target": "amoxicillin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "streptococcal_pharyngitis",
+      "target": "amoxicillin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "pneumonia",
+      "target": "amoxicillin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "amoxicillin",
+      "target": "penicillin_allergy",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "acute_otitis_media",
+      "target": "amoxicillin_clavulanate",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "pneumonia",
+      "target": "amoxicillin_clavulanate",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "sinusitis",
+      "target": "amoxicillin_clavulanate",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "amoxicillin_clavulanate",
+      "target": "penicillin_allergy",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "streptococcal_pharyngitis",
+      "target": "azithromycin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "pneumonia",
+      "target": "azithromycin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "azithromycin",
+      "target": "macrolide_allergy",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "azithromycin",
+      "target": "qt_prolongation",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "acetaminophen",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "pain",
+      "target": "acetaminophen",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "acetaminophen",
+      "target": "liver_disease",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "fever",
+      "target": "ibuprofen",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "pain",
+      "target": "ibuprofen",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "inflammation",
+      "target": "ibuprofen",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "ibuprofen",
+      "target": "renal_disease",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "ibuprofen",
+      "target": "gi_bleeding",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "ibuprofen",
+      "target": "aspirin_allergy",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "asthma",
+      "target": "albuterol",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "wheezing",
+      "target": "albuterol",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "reactive_airway_disease",
+      "target": "albuterol",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "albuterol",
+      "target": "hypersensitivity",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "asthma_exacerbation",
+      "target": "prednisolone",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "croup",
+      "target": "prednisolone",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "croup",
+      "target": "dexamethasone",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "allergic_rhinitis",
+      "target": "cetirizine",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "urticaria",
+      "target": "cetirizine",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "eczema",
+      "target": "cetirizine",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "vomiting",
+      "target": "ondansetron",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "nausea",
+      "target": "ondansetron",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "ondansetron",
+      "target": "qt_prolongation",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "skin_infection",
+      "target": "cephalexin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "urinary_tract_infection",
+      "target": "cephalexin",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "cephalexin",
+      "target": "cephalosporin_allergy",
+      "relation": "contraindicated_if",
+      "properties": {}
+    },
+    {
+      "source": "dehydration",
+      "target": "oral_rehydration",
+      "relation": "treated_by",
+      "properties": {}
+    },
+    {
+      "source": "gastroenteritis",
+      "target": "oral_rehydration",
+      "relation": "treated_by",
+      "properties": {}
+    }
+  ],
+  "decision_trees": [
+    {
+      "id": "fever_workup_by_age",
+      "name": "Fever Workup by Age",
+      "content": "IF age < 28 days AND fever:\n  \u2192 Full sepsis workup (blood, urine, CSF)\n  \u2192 Admit, empiric antibiotics\n  \nIF age 29-60 days AND fever:\n  \u2192 Blood culture, CBC, UA, urine culture\n  \u2192 Consider LP if ill-appearing\n  \u2192 Low-risk criteria: consider outpatient\n  \nIF age 61-90 days AND fever:\n  \u2192 UA, urine culture\n  \u2192 Blood culture if ill-appearing\n  \u2192 Observation vs empiric antibiotics\n  \nIF age > 90 days AND fever:\n  \u2192 Evaluate for source\n  \u2192 Testing based on clinical findings"
+    },
+    {
+      "id": "otitis_media_treatment",
+      "name": "Otitis Media Treatment",
+      "content": "IF AOM AND age < 6 months:\n  \u2192 Treat with antibiotics\n  \nIF AOM AND age 6-23 months:\n  IF bilateral OR severe symptoms:\n    \u2192 Treat with antibiotics\n  ELSE:\n    \u2192 Observation option (close follow-up)\n    \nIF AOM AND age >= 2 years:\n  IF severe symptoms:\n    \u2192 Treat with antibiotics\n  ELSE:\n    \u2192 Observation option (close follow-up)\n    \nAntibiotic choice:\n  IF no recent antibiotics AND no penicillin allergy:\n    \u2192 Amoxicillin 80-90 mg/kg/day\n  IF treatment failure OR recent antibiotics:\n    \u2192 Amoxicillin-Clavulanate 90 mg/kg/day\n  IF penicillin allergy:\n    \u2192 Cefdinir or Azithromycin"
+    },
+    {
+      "id": "respiratory_distress_assessment",
+      "name": "Respiratory Distress Assessment",
+      "content": "IF respiratory distress:\n  Assess severity:\n    Mild: RR mildly elevated, no retractions\n    Moderate: RR elevated, subcostal retractions\n    Severe: RR markedly elevated, accessory muscle use, nasal flaring\n    \n  IF O2 sat < 90%:\n    \u2192 Supplemental oxygen, urgent evaluation\n    \n  IF stridor at rest:\n    \u2192 Consider croup, foreign body, epiglottitis\n    \u2192 Nebulized epinephrine if croup\n    \n  IF wheezing:\n    \u2192 Albuterol nebulizer\n    \u2192 Reassess after treatment"
+    }
+  ],
+  "vital_signs": {
+    "ranges": [
+      {
+        "Age": "Newborn",
+        "Heart Rate": "120-160",
+        "Respiratory Rate": "30-60",
+        "Systolic BP": "60-90"
+      },
+      {
+        "Age": "1-12 mo",
+        "Heart Rate": "100-150",
+        "Respiratory Rate": "25-40",
+        "Systolic BP": "80-100"
+      },
+      {
+        "Age": "1-3 yr",
+        "Heart Rate": "90-130",
+        "Respiratory Rate": "20-30",
+        "Systolic BP": "90-105"
+      },
+      {
+        "Age": "3-6 yr",
+        "Heart Rate": "80-120",
+        "Respiratory Rate": "18-25",
+        "Systolic BP": "95-110"
+      },
+      {
+        "Age": "6-12 yr",
+        "Heart Rate": "70-110",
+        "Respiratory Rate": "16-22",
+        "Systolic BP": "100-120"
+      },
+      {
+        "Age": ">12 yr",
+        "Heart Rate": "60-100",
+        "Respiratory Rate": "12-20",
+        "Systolic BP": "110-130"
+      }
+    ],
+    "definitions": {
+      "Fever": ">= 38.0\u00b0C (100.4\u00b0F)",
+      "High fever": ">= 39.0\u00b0C (102.2\u00b0F)",
+      "Hyperpyrexia": ">= 41.0\u00b0C (105.8\u00b0F)"
+    }
+  },
+  "red_flags": [
+    "Toxic appearance / lethargy",
+    "Signs of meningitis (bulging fontanelle, neck stiffness, photophobia)",
+    "Petechial / purpuric rash with fever",
+    "Respiratory distress with cyanosis",
+    "Signs of shock (poor perfusion, altered mental status)",
+    "Bilious vomiting in infant",
+    "Inconsolable crying",
+    "Fever in neonate < 28 days",
+    "Fever > 104\u00b0F (40\u00b0C)",
+    "Dehydration (moderate-severe)",
+    "Unable to tolerate oral intake",
+    "Persistent vomiting",
+    "Severe pain",
+    "High-risk medical conditions"
+  ]
+}
